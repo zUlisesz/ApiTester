@@ -1,6 +1,7 @@
 """Tipos de datos que comparten todas las capas."""
 
 from dataclasses import dataclass, field
+from datetime import datetime
 from enum import StrEnum
 
 
@@ -99,6 +100,48 @@ class ResponseData:
     is_binary: bool = False
     # (código, URL) de cada salto antes de llegar a `url`
     redirects: tuple[tuple[int, str], ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class SavedRequest:
+    id: str
+    name: str
+    spec: RequestSpec
+
+
+@dataclass(frozen=True, slots=True)
+class HistoryEntry:
+    """Un envío. Tiene `status_code` si hubo respuesta y `error_kind` si no."""
+
+    id: str
+    sent_at: datetime
+    spec: RequestSpec  # con las {{variables}} sin sustituir
+    status_code: int | None = None
+    elapsed_ms: float | None = None
+    error_kind: ErrorKind | None = None
+
+
+@dataclass(frozen=True, slots=True)
+class Environment:
+    name: str
+    variables: tuple[KeyValue, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
+class EnvironmentSet:
+    """Todos los entornos y cuál está en uso ("" si ninguno)."""
+
+    environments: tuple[Environment, ...] = ()
+    active: str = ""
+
+    def active_variables(self) -> dict[str, str]:
+        return {
+            row.key.strip(): row.value
+            for environment in self.environments
+            if environment.name == self.active
+            for row in environment.variables
+            if row.enabled and row.key.strip()
+        }
 
 
 class RequestError(Exception):
