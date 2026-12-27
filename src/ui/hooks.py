@@ -2,10 +2,16 @@
 
 from collections.abc import Callable, Sequence
 from dataclasses import dataclass
+from typing import cast
 
 import flet as ft
 
 ChangeHandler = Callable[[ft.Event[ft.TextField]], None]
+
+
+def memoized[**P, R](component: Callable[P, R]) -> Callable[P, R]:
+    """`ft.memo` con tipos: no repinta el componente si recibe lo mismo."""
+    return cast(Callable[P, R], ft.memo(component))  # type: ignore[no-untyped-call]
 
 
 @dataclass

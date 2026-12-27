@@ -13,6 +13,8 @@ def FormInput(
     on_change: Callable[[str], None],
     hint: str = "",
     secret: bool = False,
+    autofocus: bool = False,
+    on_submit: Callable[[], None] | None = None,
 ) -> ft.Control:
     """Campo con etiqueta; si es secreto se oculta y se puede revelar."""
     return use_text_field(
@@ -23,6 +25,8 @@ def FormInput(
             value=value,
             hint_text=hint,
             on_change=change,
+            on_submit=on_submit,
+            autofocus=autofocus,
             password=secret,
             can_reveal_password=secret,
             autocorrect=False,

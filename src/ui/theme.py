@@ -9,6 +9,7 @@ class Palette:
     SEED: Final = ft.Colors.INDIGO
     SURFACE: Final = ft.Colors.SURFACE_CONTAINER_LOW
     BORDER: Final = ft.Colors.OUTLINE_VARIANT
+    SELECTED: Final = ft.Colors.SECONDARY_CONTAINER
     MUTED: Final = ft.Colors.ON_SURFACE_VARIANT
     ON_STATUS: Final = ft.Colors.WHITE
     GREEN: Final = ft.Colors.GREEN_700
@@ -31,6 +32,7 @@ class Radius:
 
 
 class FontSize:
+    TINY: Final = 11
     SMALL: Final = 12
     BODY: Final = 13
     MEDIUM: Final = 14
@@ -42,9 +44,9 @@ class Font:
 
 
 class Window:
-    WIDTH: Final = 960
-    HEIGHT: Final = 720
-    MIN_WIDTH: Final = 640
+    WIDTH: Final = 1100
+    HEIGHT: Final = 760
+    MIN_WIDTH: Final = 800
     MIN_HEIGHT: Final = 600
 
 
