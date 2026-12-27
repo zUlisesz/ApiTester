@@ -15,7 +15,7 @@ from core.models import (
     RequestSpec,
 )
 
-_PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z_][\w.-]*)\s*\}\}")
+PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z_][\w.-]*)\s*\}\}")
 
 Resolver = Callable[[str], str]
 
@@ -39,7 +39,7 @@ def resolve_variables(
             missing[name] = None
             return match.group(0)
 
-        return _PLACEHOLDER.sub(substitute, text)
+        return PLACEHOLDER.sub(substitute, text)
 
     resolved = replace(
         spec,

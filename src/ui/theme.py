@@ -45,7 +45,7 @@ class Window:
     WIDTH: Final = 960
     HEIGHT: Final = 720
     MIN_WIDTH: Final = 640
-    MIN_HEIGHT: Final = 480
+    MIN_HEIGHT: Final = 600
 
 
 def apply(page: ft.Page) -> None:
