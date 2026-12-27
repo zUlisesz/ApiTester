@@ -1,0 +1,39 @@
+from collections.abc import Awaitable, Callable
+
+import flet as ft
+
+from core.models import HttpMethod
+from ui.components.method_selector import MethodSelector
+from ui.components.send_button import SendButton
+from ui.components.url_input import UrlInput
+from ui.styles import RequestBarStyle
+
+
+@ft.component
+def RequestBar(
+    method: HttpMethod,
+    url: str,
+    is_sending: bool,
+    on_method_change: Callable[[HttpMethod], None],
+    on_url_change: Callable[[str], None],
+    on_send: Callable[[], Awaitable[None]],
+) -> ft.Control:
+    """Método, URL y botón de envío en una fila."""
+    return ft.Row(
+        controls=[
+            MethodSelector(
+                method=method,
+                on_change=on_method_change,
+            ),
+            UrlInput(
+                url=url,
+                on_change=on_url_change,
+                on_submit=on_send,
+            ),
+            SendButton(
+                is_sending=is_sending,
+                on_click=on_send,
+            ),
+        ],
+        spacing=RequestBarStyle.SPACING,
+    )
