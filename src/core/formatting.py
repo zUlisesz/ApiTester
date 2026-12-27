@@ -1,6 +1,7 @@
 """Formato de la respuesta para mostrarla."""
 
 import json
+import math
 
 from core.models import ResponseData
 
@@ -23,6 +24,24 @@ def format_elapsed(elapsed_ms: float) -> str:
     if elapsed_ms < 1000:
         return f"{elapsed_ms:.0f} ms"
     return f"{elapsed_ms / 1000:.2f} s"
+
+
+def format_seconds(seconds: float) -> str:
+    """Sin decimales cuando no hacen falta: 30, 2.5."""
+    return str(int(seconds)) if seconds.is_integer() else str(seconds)
+
+
+def parse_seconds(text: str) -> float | None:
+    """Lee un número de segundos mayor que 0; None si no lo es."""
+    try:
+        seconds = float(text)
+    except ValueError:
+        return None
+    return seconds if math.isfinite(seconds) and seconds > 0 else None
+
+
+def describe_json_error(error: json.JSONDecodeError) -> str:
+    return f"línea {error.lineno}, columna {error.colno}: {error.msg}"
 
 
 def pretty_json(text: str) -> str:

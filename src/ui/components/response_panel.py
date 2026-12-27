@@ -33,5 +33,5 @@ def ResponsePanel(
             color=ResponsePanelStyle.BORDER_COLOR,
         ),
         border_radius=ResponsePanelStyle.BORDER_RADIUS,
-        expand=True,
+        expand=ResponsePanelStyle.EXPAND,
     )

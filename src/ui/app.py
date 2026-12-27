@@ -4,6 +4,7 @@ import flet as ft
 
 from state.app_state import AppState
 from ui.components.request_bar import RequestBar
+from ui.components.request_panel import RequestPanel
 from ui.components.response_panel import ResponsePanel
 from ui.styles import AppLayoutStyle
 
@@ -21,6 +22,15 @@ def App(state: AppState) -> ft.Control:
                     on_method_change=state.set_method,
                     on_url_change=state.set_url,
                     on_send=state.send,
+                ),
+                RequestPanel(
+                    spec=state.spec,
+                    on_params_edit=state.edit_params,
+                    on_headers_edit=state.edit_headers,
+                    on_auth_edit=state.edit_auth,
+                    on_body_edit=state.edit_body,
+                    on_timeout_change=state.set_timeout,
+                    on_verify_ssl_change=state.set_verify_ssl,
                 ),
                 ResponsePanel(
                     response=state.response,

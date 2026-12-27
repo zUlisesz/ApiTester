@@ -5,6 +5,7 @@ import re
 from dataclasses import dataclass
 from urllib.parse import urlsplit
 
+from core.formatting import describe_json_error
 from core.models import (
     ApiKeyLocation,
     Auth,
@@ -113,8 +114,7 @@ def _check_json(text: str) -> None:
     except json.JSONDecodeError as error:
         raise RequestError(
             ErrorKind.INVALID_JSON,
-            f"El body no es JSON válido (línea {error.lineno}, "
-            f"columna {error.colno}): {error.msg}",
+            f"El body no es JSON válido ({describe_json_error(error)})",
         ) from error
 
 

@@ -9,8 +9,16 @@ from ui.styles import ResponseTabsStyle
 @ft.component
 def ResponseTabs(response: ResponseData) -> ft.Control:
     """Pestañas para alternar entre el cuerpo y los headers."""
+    # La pestaña elegida se guarda aquí para que no se pierda al repintar
+    selected_tab, set_selected_tab = ft.use_state(0)
+
+    def select_tab(event: ft.Event[ft.Tabs]) -> None:
+        set_selected_tab(event.control.selected_index)
+
     return ft.Tabs(
         length=2,
+        selected_index=selected_tab,
+        on_change=select_tab,
         expand=True,
         content=ft.Column(
             controls=[

@@ -1,6 +1,12 @@
 import pytest
 
-from core.formatting import format_body, format_elapsed, format_size
+from core.formatting import (
+    format_body,
+    format_elapsed,
+    format_seconds,
+    format_size,
+    parse_seconds,
+)
 from core.models import ResponseData
 
 
@@ -56,3 +62,27 @@ def test_describes_binary_bodies() -> None:
     response = make_response("", is_binary=True)
 
     assert format_body(response) == "[Contenido binario: 2.0 KB]"
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("30", 30.0),
+        ("2.5", 2.5),
+        ("", None),
+        ("0", None),
+        (".", None),
+        ("-1", None),
+        ("inf", None),
+        ("nan", None),
+    ],
+)
+def test_parses_only_positive_seconds(
+    text: str,
+    expected: float | None,
+) -> None:
+    assert parse_seconds(text) == expected
+
+
+def test_formats_seconds_without_useless_decimals() -> None:
+    assert (format_seconds(30.0), format_seconds(2.5)) == ("30", "2.5")

@@ -1,11 +1,20 @@
 """Lo que la interfaz muestra y las acciones que lo cambian."""
 
 import asyncio
+from collections.abc import Callable
 from dataclasses import dataclass, field, replace
 
 import flet as ft
 
-from core.models import HttpMethod, RequestError, RequestSpec, ResponseData
+from core.models import (
+    Auth,
+    Body,
+    HttpMethod,
+    RequestError,
+    RequestSpec,
+    ResponseData,
+)
+from core.rows import RowsEdit
 from services.request_service import RequestService
 from storage.json_store import StorageError
 
@@ -31,6 +40,45 @@ class AppState:
         url: str,
     ) -> None:
         self.spec = replace(self.spec, url=url)
+
+    # Los editores mandan "cómo cambiar" y no el valor ya armado: así un cambio
+    # nunca pisa otro hecho antes de que la pantalla se repintara
+
+    def edit_params(
+        self,
+        edit: RowsEdit,
+    ) -> None:
+        self.spec = replace(self.spec, params=edit(self.spec.params))
+
+    def edit_headers(
+        self,
+        edit: RowsEdit,
+    ) -> None:
+        self.spec = replace(self.spec, headers=edit(self.spec.headers))
+
+    def edit_auth(
+        self,
+        edit: Callable[[Auth], Auth],
+    ) -> None:
+        self.spec = replace(self.spec, auth=edit(self.spec.auth))
+
+    def edit_body(
+        self,
+        edit: Callable[[Body], Body],
+    ) -> None:
+        self.spec = replace(self.spec, body=edit(self.spec.body))
+
+    def set_timeout(
+        self,
+        timeout_seconds: float,
+    ) -> None:
+        self.spec = replace(self.spec, timeout_seconds=timeout_seconds)
+
+    def set_verify_ssl(
+        self,
+        verify_ssl: bool,
+    ) -> None:
+        self.spec = replace(self.spec, verify_ssl=verify_ssl)
 
     async def send(self) -> None:
         """Envía en otro hilo para no congelar la ventana."""

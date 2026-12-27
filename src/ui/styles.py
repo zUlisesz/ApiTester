@@ -65,7 +65,88 @@ class SendButtonStyle:
     )
 
 
+class RequestPanelStyle:
+    EXPAND: Final = 1  # reparto del alto frente a ResponsePanelStyle.EXPAND
+    PADDING: Final = Spacing.MD
+    CONTENT_PADDING: Final = ft.Padding.only(top=Spacing.SM)
+    SPACING: Final = 0
+    BGCOLOR: Final = Palette.SURFACE
+    BORDER_COLOR: Final = Palette.BORDER
+    BORDER_WIDTH: Final = 1
+    BORDER_RADIUS: Final = Radius.MD
+
+
+class KeyValueEditorStyle:
+    SPACING: Final = Spacing.XS
+
+
+class KeyValueRowStyle:
+    SPACING: Final = Spacing.SM
+    KEY_EXPAND: Final = 2
+    VALUE_EXPAND: Final = 3
+    BORDER: Final = _INPUT_BORDER
+    TEXT: Final = _MONO_TEXT
+    DELETE_ICON: Final = ft.Icons.DELETE_OUTLINE
+
+
+class ChoiceSelectorStyle:
+    BUTTON: Final = ft.ButtonStyle(
+        shape=ft.RoundedRectangleBorder(radius=Radius.SM),
+        visual_density=ft.VisualDensity.COMPACT,
+    )
+
+
+class FormInputStyle:
+    BORDER: Final = _INPUT_BORDER
+    TEXT: Final = _MONO_TEXT
+
+
+class AuthEditorStyle:
+    SPACING: Final = Spacing.SM
+    EMPTY_TEXT: Final = ft.TextStyle(size=FontSize.BODY, color=Palette.MUTED)
+
+
+class BodyEditorStyle:
+    SPACING: Final = Spacing.SM
+    EMPTY_TEXT: Final = ft.TextStyle(size=FontSize.BODY, color=Palette.MUTED)
+
+
+class TextEditorStyle:
+    BORDER: Final = _INPUT_BORDER
+    TEXT: Final = _MONO_TEXT
+
+
+class JsonEditorStyle:
+    SPACING: Final = Spacing.XS
+
+
+class JsonStatusBarStyle:
+    SPACING: Final = Spacing.SM
+    ICON_SIZE: Final = 16
+    TEXT: Final = ft.TextStyle(size=FontSize.SMALL)
+    EMPTY_ICON: Final = ft.Icons.DATA_OBJECT
+    EMPTY_COLOR: Final = Palette.MUTED
+    VALID_ICON: Final = ft.Icons.CHECK_CIRCLE_OUTLINE
+    VALID_COLOR: Final = Palette.GREEN
+    ERROR_ICON: Final = ft.Icons.ERROR_OUTLINE
+    ERROR_COLOR: Final = Palette.RED
+    FORMAT_ICON: Final = ft.Icons.AUTO_FIX_HIGH
+
+
+class OptionsEditorStyle:
+    SPACING: Final = Spacing.MD
+
+
+class TimeoutInputStyle:
+    WIDTH: Final = 280
+    SPACING: Final = Spacing.XS
+    BORDER: Final = _INPUT_BORDER
+    TEXT: Final = _MONO_TEXT
+    ERROR_TEXT: Final = ft.TextStyle(size=FontSize.SMALL, color=Palette.RED)
+
+
 class ResponsePanelStyle:
+    EXPAND: Final = 1
     PADDING: Final = Spacing.MD
     BGCOLOR: Final = Palette.SURFACE
     BORDER_COLOR: Final = Palette.BORDER
