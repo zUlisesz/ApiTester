@@ -3,9 +3,9 @@ from dataclasses import fields
 import flet as ft
 import pytest
 
-from ui.theme import BRASA, Palette
+from ui.theme import BRASA, ORQUIDEA, Palette
 
-SCHEMES = {"brasa": BRASA}
+SCHEMES = {"brasa": BRASA, "orquidea": ORQUIDEA}
 # (texto, fondo) que aparecen juntos en la interfaz
 PAIRS = [
     ("on_surface", "surface"),
