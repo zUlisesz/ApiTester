@@ -1,9 +1,12 @@
+from datetime import datetime
+
 import pytest
 
 from core.formatting import (
     format_body,
     format_elapsed,
     format_seconds,
+    format_sent_at,
     format_size,
     parse_seconds,
 )
@@ -86,3 +89,11 @@ def test_parses_only_positive_seconds(
 
 def test_formats_seconds_without_useless_decimals() -> None:
     assert (format_seconds(30.0), format_seconds(2.5)) == ("30", "2.5")
+
+
+def test_history_time_shows_the_date_only_for_other_days() -> None:
+    now = datetime(2026, 12, 27, 18, 0).astimezone()
+
+    assert format_sent_at(datetime(2026, 12, 27, 9, 5).astimezone(), now) == "09:05"
+    earlier = datetime(2026, 12, 3, 23, 40).astimezone()
+    assert format_sent_at(earlier, now) == "03/12 23:40"

@@ -1,10 +1,11 @@
-"""Mensajes del panel de respuesta: vacío, cargando, error y avisos."""
+"""Mensajes: vacío, cargando, error, avisos y pistas."""
 
 import flet as ft
 
 from ui.styles import (
     EmptyStateStyle,
     ErrorMessageStyle,
+    HintStyle,
     LoadingIndicatorStyle,
     NoticeStyle,
 )
@@ -90,4 +91,16 @@ def Notice(message: str) -> ft.Control:
             ),
         ],
         spacing=NoticeStyle.SPACING,
+    )
+
+
+@ft.component
+def Hint(message: str) -> ft.Control:
+    """Texto discreto para listas vacías y ayudas."""
+    return ft.Container(
+        content=ft.Text(
+            message,
+            style=HintStyle.TEXT,
+        ),
+        padding=HintStyle.PADDING,
     )

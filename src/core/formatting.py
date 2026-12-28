@@ -2,6 +2,7 @@
 
 import json
 import math
+from datetime import datetime
 
 from core.models import ResponseData
 
@@ -24,6 +25,17 @@ def format_elapsed(elapsed_ms: float) -> str:
     if elapsed_ms < 1000:
         return f"{elapsed_ms:.0f} ms"
     return f"{elapsed_ms / 1000:.2f} s"
+
+
+def format_sent_at(
+    sent_at: datetime,
+    now: datetime,
+) -> str:
+    """La hora local, con la fecha delante si no es de hoy."""
+    local = sent_at.astimezone()
+    if local.date() == now.astimezone().date():
+        return f"{local:%H:%M}"
+    return f"{local:%d/%m %H:%M}"
 
 
 def format_seconds(seconds: float) -> str:

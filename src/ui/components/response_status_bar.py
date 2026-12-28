@@ -2,13 +2,14 @@ import flet as ft
 
 from core.formatting import format_elapsed, format_size
 from core.models import ResponseData
+from ui.components.copy_button import CopyButton
 from ui.styles import ResponseStatusBarStyle
 
 
 @ft.component
 def ResponseStatusBar(response: ResponseData) -> ft.Control:
-    """Código de estado, tiempo y tamaño."""
-    return ft.Row(
+    """Código de estado, tiempo, tamaño y copiar."""
+    metrics = ft.Row(
         controls=[
             ft.Container(
                 content=ft.Text(
@@ -29,4 +30,9 @@ def ResponseStatusBar(response: ResponseData) -> ft.Control:
             ),
         ],
         spacing=ResponseStatusBarStyle.SPACING,
+    )
+
+    return ft.Row(
+        controls=[metrics, CopyButton(response)],
+        alignment=ft.MainAxisAlignment.SPACE_BETWEEN,
     )
