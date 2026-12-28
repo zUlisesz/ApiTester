@@ -60,8 +60,11 @@ class AppStyle:
 
 
 class WorkbenchStyle:
-    PADDING: Final = Spacing.LG
-    SPACING: Final = Spacing.MD
+    SPACING: Final = 0
+    BAR_PADDING: Final = Spacing.LG
+    BAR_BORDER: Final = ft.Border.only(
+        bottom=ft.BorderSide(width=1, color=Palette.BORDER)
+    )
 
 
 class SidebarStyle:
@@ -261,14 +264,13 @@ class SendButtonStyle:
 
 
 class RequestPanelStyle:
-    EXPAND: Final = 1  # reparto del alto frente a ResponsePanelStyle.EXPAND
+    TAB_PADDING: Final = ft.Padding.symmetric(horizontal=Spacing.SM)
+    EXPAND: Final = 3  # reparto del ancho frente a ResponsePanelStyle.EXPAND
     PADDING: Final = Spacing.MD
     CONTENT_PADDING: Final = ft.Padding.only(top=Spacing.SM)
     SPACING: Final = 0
-    BGCOLOR: Final = Palette.SURFACE
-    BORDER_COLOR: Final = Palette.BORDER
-    BORDER_WIDTH: Final = 1
-    BORDER_RADIUS: Final = Radius.MD
+    BGCOLOR: Final = Palette.BACKGROUND
+    BORDER: Final = ft.Border.only(right=ft.BorderSide(width=1, color=Palette.BORDER))
 
 
 class KeyValueEditorStyle:
@@ -348,12 +350,9 @@ class TimeoutInputStyle:
 
 
 class ResponsePanelStyle:
-    EXPAND: Final = 1
-    PADDING: Final = Spacing.MD
-    BGCOLOR: Final = Palette.SURFACE
-    BORDER_COLOR: Final = Palette.BORDER
-    BORDER_WIDTH: Final = 1
-    BORDER_RADIUS: Final = Radius.MD
+    EXPAND: Final = 4
+    PADDING: Final = Spacing.LG
+    BGCOLOR: Final = Palette.SURFACE_RESPONSE
 
 
 class ResponseViewStyle:

@@ -28,10 +28,5 @@ def ResponsePanel(
         content=content,
         padding=ResponsePanelStyle.PADDING,
         bgcolor=ResponsePanelStyle.BGCOLOR,
-        border=ft.Border.all(
-            width=ResponsePanelStyle.BORDER_WIDTH,
-            color=ResponsePanelStyle.BORDER_COLOR,
-        ),
-        border_radius=ResponsePanelStyle.BORDER_RADIUS,
         expand=ResponsePanelStyle.EXPAND,
     )

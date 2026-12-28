@@ -54,7 +54,6 @@ class Spacing:
 class Radius:
     XS: Final = 4
     SM: Final = 8
-    MD: Final = 12
 
 
 class FontSize:
@@ -71,9 +70,9 @@ class Font:
 
 
 class Window:
-    WIDTH: Final = 1100
-    HEIGHT: Final = 760
-    MIN_WIDTH: Final = 800
+    WIDTH: Final = 1280
+    HEIGHT: Final = 800
+    MIN_WIDTH: Final = 1100
     MIN_HEIGHT: Final = 600
 
 
