@@ -19,7 +19,6 @@ class Palette:
     TEXT_SOFT: Final = ft.Colors.ON_PRIMARY_FIXED
     MUTED: Final = ft.Colors.ON_SURFACE_VARIANT
     META: Final = ft.Colors.ON_PRIMARY_FIXED_VARIANT
-    ON_STATUS: Final = ft.Colors.ON_PRIMARY
     # Métodos
     GET: Final = ft.Colors.TERTIARY
     GET_TINT: Final = ft.Colors.TERTIARY_CONTAINER
@@ -63,6 +62,7 @@ class FontSize:
     SMALL: Final = 12
     BODY: Final = 13
     MEDIUM: Final = 14
+    HUGE: Final = 40
 
 
 class Font:
