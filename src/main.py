@@ -44,6 +44,7 @@ def create_workspace(data_dir: Path) -> Workspace:
 
 def main(page: ft.Page) -> None:
     page.title = "API Tester"
+    page.window.alignment = ft.Alignment.CENTER
     theme.apply(page)
     # La variable permite usar otra carpeta de datos, por ejemplo para pruebas
     data_dir = Path(os.environ.get("APITESTER_DATA_DIR") or DEFAULT_DATA_DIR)
