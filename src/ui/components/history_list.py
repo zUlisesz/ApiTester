@@ -1,9 +1,11 @@
 from collections.abc import Callable
 from datetime import datetime
 from functools import partial
+from itertools import groupby
 
 import flet as ft
 
+from core.formatting import split_url
 from core.models import HistoryEntry
 from ui.components.feedback import Hint, Notice
 from ui.components.history_item import HistoryItem
@@ -31,12 +33,26 @@ def HistoryList(
     else:
         content = ft.ListView(
             controls=[
-                HistoryItem(
-                    entry=entry,
-                    now=now,
-                    on_open=partial(on_open, entry),
+                control
+                for host, group in groupby(
+                    entries, key=lambda entry: split_url(entry.spec.url)[0]
                 )
-                for entry in entries
+                for control in (
+                    ft.Text(
+                        host or "(sin servidor)",
+                        style=HistoryListStyle.HOST_TEXT,
+                        max_lines=1,
+                        overflow=ft.TextOverflow.ELLIPSIS,
+                    ),
+                    *(
+                        HistoryItem(
+                            entry=entry,
+                            now=now,
+                            on_open=partial(on_open, entry),
+                        )
+                        for entry in group
+                    ),
+                )
             ],
             spacing=HistoryListStyle.SPACING,
             disabled=disabled,

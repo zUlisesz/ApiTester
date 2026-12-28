@@ -13,6 +13,7 @@ class Palette:
     SURFACE: Final = ft.Colors.SURFACE_CONTAINER_LOW
     SURFACE_RESPONSE: Final = ft.Colors.SURFACE_CONTAINER_LOWEST
     BORDER: Final = ft.Colors.OUTLINE_VARIANT
+    CONTROL_BORDER: Final = ft.Colors.OUTLINE
     SELECTED: Final = ft.Colors.SECONDARY_CONTAINER
     # Texto
     TEXT_SOFT: Final = ft.Colors.ON_PRIMARY_FIXED
@@ -52,6 +53,7 @@ class Spacing:
 
 
 class Radius:
+    XS: Final = 4
     SM: Final = 8
     MD: Final = 12
 

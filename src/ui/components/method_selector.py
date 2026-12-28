@@ -26,5 +26,7 @@ def MethodSelector(
         on_select=select,
         width=MethodSelectorStyle.WIDTH,
         border=MethodSelectorStyle.BORDER,
+        filled=True,
+        fill_color=MethodSelectorStyle.tint(method),
         text_style=MethodSelectorStyle.text(method),
     )
