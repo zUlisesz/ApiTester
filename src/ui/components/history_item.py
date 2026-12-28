@@ -4,7 +4,12 @@ from typing import Final
 
 import flet as ft
 
-from core.formatting import format_elapsed, format_sent_at
+from core.formatting import (
+    format_elapsed,
+    format_sent_at,
+    latency_fraction,
+    split_url,
+)
 from core.models import ErrorKind, HistoryEntry
 from ui.components.method_badge import MethodBadge
 from ui.styles import HistoryItemStyle
@@ -22,7 +27,7 @@ def HistoryItem(
     now: datetime,
     on_open: Callable[[], None],
 ) -> ft.Control:
-    """Un envío: método y URL; debajo, resultado, hora y duración."""
+    """Un envío: método, ruta y resultado; debajo, hora, latencia y duración."""
     if entry.status_code is not None:
         outcome = str(entry.status_code)
         color = HistoryItemStyle.status_color(entry.status_code)
@@ -31,9 +36,31 @@ def HistoryItem(
         outcome = _ERROR_LABELS.get(kind, "Error")
         color = HistoryItemStyle.ERROR_COLOR
 
-    details = [format_sent_at(entry.sent_at, now)]
+    _, path = split_url(entry.spec.url)
+    result: list[ft.Control] = [
+        ft.Text(
+            format_sent_at(entry.sent_at, now),
+            style=HistoryItemStyle.DETAILS_TEXT,
+            width=HistoryItemStyle.TIME_WIDTH,
+        )
+    ]
     if entry.elapsed_ms is not None:
-        details.append(format_elapsed(entry.elapsed_ms))
+        result += [
+            ft.ProgressBar(
+                value=latency_fraction(entry.elapsed_ms),
+                bar_height=HistoryItemStyle.BAR_HEIGHT,
+                border_radius=HistoryItemStyle.BAR_RADIUS,
+                color=HistoryItemStyle.latency_color(entry.elapsed_ms),
+                bgcolor=HistoryItemStyle.BAR_BGCOLOR,
+                expand=True,
+            ),
+            ft.Text(
+                format_elapsed(entry.elapsed_ms),
+                style=HistoryItemStyle.DETAILS_TEXT,
+                width=HistoryItemStyle.ELAPSED_WIDTH,
+                text_align=ft.TextAlign.RIGHT,
+            ),
+        ]
 
     return ft.Container(
         content=ft.Column(
@@ -42,26 +69,21 @@ def HistoryItem(
                     controls=[
                         MethodBadge(entry.spec.method),
                         ft.Text(
-                            entry.spec.url,
+                            path,
                             style=HistoryItemStyle.URL_TEXT,
                             max_lines=1,
                             overflow=ft.TextOverflow.ELLIPSIS,
                             expand=True,
                         ),
-                    ],
-                    spacing=HistoryItemStyle.ROW_SPACING,
-                ),
-                ft.Row(
-                    controls=[
                         ft.Text(
                             outcome,
                             style=HistoryItemStyle.outcome_text(color),
                         ),
-                        ft.Text(
-                            " · ".join(details),
-                            style=HistoryItemStyle.DETAILS_TEXT,
-                        ),
                     ],
+                    spacing=HistoryItemStyle.ROW_SPACING,
+                ),
+                ft.Row(
+                    controls=result,
                     spacing=HistoryItemStyle.ROW_SPACING,
                 ),
             ],

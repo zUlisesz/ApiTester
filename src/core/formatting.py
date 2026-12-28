@@ -2,9 +2,16 @@
 
 import json
 import math
+import re
 from datetime import datetime
+from typing import Final
 
 from core.models import ResponseData
+from core.variables import PLACEHOLDER
+
+_SCHEME: Final = re.compile(r"^[A-Za-z][A-Za-z0-9+.-]*://")
+# Una variable puede llevar espacios o signos: {{ base_url }}
+_HOST: Final = re.compile(rf"(?:{PLACEHOLDER.pattern}|[^/?#])*")
 
 
 def format_size(size_bytes: int) -> str:
@@ -36,6 +43,22 @@ def format_sent_at(
     if local.date() == now.astimezone().date():
         return f"{local:%H:%M}"
     return f"{local:%d/%m %H:%M}"
+
+
+def split_url(url: str) -> tuple[str, str]:
+    """Separa el servidor de la ruta: ("localhost:5001", "/api/notas?x=1").
+
+    El servidor puede ser una variable, como {{base_url}}. Sin ruta, devuelve "/".
+    """
+    address = _SCHEME.sub("", url.strip())
+    match = _HOST.match(address)
+    host = match.group(0) if match else ""
+    return host, address[len(host) :] or "/"
+
+
+def latency_fraction(elapsed_ms: float) -> float:
+    """Largo de la barra, de 0 a 1, en escala logarítmica: 1 s la llena."""
+    return min(max(math.log10(max(elapsed_ms, 1)) / 3, 0.04), 1.0)
 
 
 def format_seconds(seconds: float) -> str:

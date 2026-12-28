@@ -28,6 +28,13 @@ _METHOD_COLORS: Final = {
     HttpMethod.PATCH: Palette.PATCH,
     HttpMethod.DELETE: Palette.DELETE,
 }
+_METHOD_TINTS: Final = {
+    HttpMethod.GET: Palette.GET_TINT,
+    HttpMethod.POST: Palette.POST_TINT,
+    HttpMethod.PUT: Palette.PATCH_TINT,
+    HttpMethod.PATCH: Palette.PATCH_TINT,
+    HttpMethod.DELETE: Palette.DELETE_TINT,
+}
 
 
 def _status_color(status_code: int) -> ft.Colors:
@@ -48,7 +55,7 @@ class WorkbenchStyle:
 
 
 class SidebarStyle:
-    WIDTH: Final = 260
+    WIDTH: Final = 300
     PADDING: Final = Spacing.SM
     SPACING: Final = Spacing.SM
     CONTENT_PADDING: Final = ft.Padding.only(top=Spacing.SM)
@@ -85,32 +92,17 @@ class SavedItemStyle:
 class HistoryListStyle:
     SPACING: Final = Spacing.XS
     CLEAR_ICON: Final = ft.Icons.DELETE_SWEEP_OUTLINED
-
-
-class HistoryItemStyle:
-    SPACING: Final = Spacing.XS
-    ROW_SPACING: Final = Spacing.SM
-    PADDING: Final = Spacing.SM
-    RADIUS: Final = Radius.SM
-    URL_TEXT: Final = ft.TextStyle(size=FontSize.SMALL, font_family=Font.MONO)
-    DETAILS_TEXT: Final = _MUTED_TEXT
-    ERROR_COLOR: Final = Palette.ERROR
-
-    @staticmethod
-    def outcome_text(color: ft.Colors) -> ft.TextStyle:
-        return ft.TextStyle(
-            size=FontSize.SMALL,
-            weight=ft.FontWeight.BOLD,
-            color=color,
-        )
-
-    @staticmethod
-    def status_color(status_code: int) -> ft.Colors:
-        return _status_color(status_code)
+    HOST_TEXT: Final = ft.TextStyle(
+        size=FontSize.SMALL,
+        font_family=Font.MONO,
+        color=Palette.MUTED,
+    )
 
 
 class MethodBadgeStyle:
-    WIDTH: Final = 48
+    WIDTH: Final = 72  # también es el de la hora: cabe «27/12 21:55»
+    PADDING: Final = ft.Padding.symmetric(horizontal=6, vertical=2)
+    RADIUS: Final = Radius.XS
 
     @staticmethod
     def text(method: HttpMethod) -> ft.TextStyle:
@@ -119,6 +111,48 @@ class MethodBadgeStyle:
             weight=ft.FontWeight.BOLD,
             color=_METHOD_COLORS[method],
         )
+
+    @staticmethod
+    def tint(method: HttpMethod) -> ft.Colors:
+        return _METHOD_TINTS[method]
+
+
+class HistoryItemStyle:
+    SPACING: Final = Spacing.XS
+    ROW_SPACING: Final = Spacing.SM
+    PADDING: Final = Spacing.SM
+    RADIUS: Final = Radius.SM
+    URL_TEXT: Final = ft.TextStyle(size=FontSize.BODY, font_family=Font.MONO)
+    DETAILS_TEXT: Final = ft.TextStyle(size=FontSize.SMALL, color=Palette.META)
+    ERROR_COLOR: Final = Palette.ERROR
+    TIME_WIDTH: Final = MethodBadgeStyle.WIDTH
+    ELAPSED_WIDTH: Final = 56
+    BAR_HEIGHT: Final = 3
+    BAR_RADIUS: Final = 2
+    BAR_BGCOLOR: Final = Palette.TRACK
+
+    @staticmethod
+    def outcome_text(color: ft.Colors) -> ft.TextStyle:
+        return ft.TextStyle(
+            size=FontSize.BODY,
+            weight=ft.FontWeight.BOLD,
+            color=color,
+        )
+
+    @staticmethod
+    def status_color(status_code: int) -> ft.Colors:
+        # En la lista, el éxito va casi neutro para que resalten los errores
+        if status_code < 300:
+            return Palette.SUCCESS_SOFT
+        return _status_color(status_code)
+
+    @staticmethod
+    def latency_color(elapsed_ms: float) -> ft.Colors:
+        if elapsed_ms < 300:
+            return Palette.FAST
+        if elapsed_ms < 1000:
+            return Palette.MEDIUM
+        return Palette.SLOW
 
 
 class ThemeToggleStyle:
@@ -184,7 +218,11 @@ class RequestBarStyle:
 
 class MethodSelectorStyle:
     WIDTH: Final = 140
-    BORDER: Final = _INPUT_BORDER
+    # Al ir relleno, sin color propio su borde saldría más marcado que el resto
+    BORDER: Final = ft.OutlineInputBorder(
+        border_radius=Radius.SM,
+        side=ft.BorderSide(color=Palette.CONTROL_BORDER),
+    )
 
     @staticmethod
     def text(method: HttpMethod) -> ft.TextStyle:
@@ -193,6 +231,10 @@ class MethodSelectorStyle:
             weight=ft.FontWeight.BOLD,
             color=_METHOD_COLORS[method],
         )
+
+    @staticmethod
+    def tint(method: HttpMethod) -> ft.Colors:
+        return _METHOD_TINTS[method]
 
 
 class UrlInputStyle:
