@@ -20,24 +20,22 @@ _MONO_TEXT: Final = ft.TextStyle(
 _INPUT_BORDER: Final = ft.OutlineInputBorder(border_radius=Radius.SM)
 _BUTTON_SHAPE: Final = ft.RoundedRectangleBorder(radius=Radius.SM)
 _MUTED_TEXT: Final = ft.TextStyle(size=FontSize.SMALL, color=Palette.MUTED)
-_ERROR_TEXT: Final = ft.TextStyle(size=FontSize.SMALL, color=Palette.RED)
+_ERROR_TEXT: Final = ft.TextStyle(size=FontSize.SMALL, color=Palette.ERROR)
 _METHOD_COLORS: Final = {
-    HttpMethod.GET: Palette.GREEN,
-    HttpMethod.POST: Palette.ORANGE,
-    HttpMethod.PUT: Palette.BLUE,
-    HttpMethod.PATCH: Palette.PURPLE,
-    HttpMethod.DELETE: Palette.RED,
+    HttpMethod.GET: Palette.GET,
+    HttpMethod.POST: Palette.POST,
+    HttpMethod.PUT: Palette.PATCH,
+    HttpMethod.PATCH: Palette.PATCH,
+    HttpMethod.DELETE: Palette.DELETE,
 }
 
 
 def _status_color(status_code: int) -> ft.Colors:
     if status_code < 300:
-        return Palette.GREEN
+        return Palette.SUCCESS
     if status_code < 400:
-        return Palette.BLUE
-    if status_code < 500:
-        return Palette.ORANGE
-    return Palette.RED
+        return Palette.TEXT_SOFT
+    return Palette.ERROR
 
 
 class AppStyle:
@@ -96,7 +94,7 @@ class HistoryItemStyle:
     RADIUS: Final = Radius.SM
     URL_TEXT: Final = ft.TextStyle(size=FontSize.SMALL, font_family=Font.MONO)
     DETAILS_TEXT: Final = _MUTED_TEXT
-    ERROR_COLOR: Final = Palette.RED
+    ERROR_COLOR: Final = Palette.ERROR
 
     @staticmethod
     def outcome_text(color: ft.Colors) -> ft.TextStyle:
@@ -272,9 +270,9 @@ class JsonStatusBarStyle:
     EMPTY_ICON: Final = ft.Icons.DATA_OBJECT
     EMPTY_COLOR: Final = Palette.MUTED
     VALID_ICON: Final = ft.Icons.CHECK_CIRCLE_OUTLINE
-    VALID_COLOR: Final = Palette.GREEN
+    VALID_COLOR: Final = Palette.SUCCESS
     ERROR_ICON: Final = ft.Icons.ERROR_OUTLINE
-    ERROR_COLOR: Final = Palette.RED
+    ERROR_COLOR: Final = Palette.ERROR
     FORMAT_ICON: Final = ft.Icons.AUTO_FIX_HIGH
 
 
@@ -287,7 +285,7 @@ class TimeoutInputStyle:
     SPACING: Final = Spacing.XS
     BORDER: Final = _INPUT_BORDER
     TEXT: Final = _MONO_TEXT
-    ERROR_TEXT: Final = ft.TextStyle(size=FontSize.SMALL, color=Palette.RED)
+    ERROR_TEXT: Final = ft.TextStyle(size=FontSize.SMALL, color=Palette.ERROR)
 
 
 class ResponsePanelStyle:
@@ -356,7 +354,7 @@ class ErrorMessageStyle:
     SPACING: Final = Spacing.SM
     ICON: Final = ft.Icons.ERROR_OUTLINE
     ICON_SIZE: Final = 40
-    COLOR: Final = Palette.RED
+    COLOR: Final = Palette.ERROR
     TEXT: Final = ft.TextStyle(size=FontSize.MEDIUM)
 
 
@@ -364,5 +362,5 @@ class NoticeStyle:
     SPACING: Final = Spacing.SM
     ICON: Final = ft.Icons.INFO_OUTLINE
     ICON_SIZE: Final = 16
-    COLOR: Final = Palette.ORANGE
-    TEXT: Final = ft.TextStyle(size=FontSize.SMALL, color=Palette.ORANGE)
+    COLOR: Final = Palette.WARNING
+    TEXT: Final = ft.TextStyle(size=FontSize.SMALL, color=Palette.WARNING)
