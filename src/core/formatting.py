@@ -84,6 +84,16 @@ def pretty_json(text: str) -> str:
     return json.dumps(json.loads(text), indent=4, ensure_ascii=False)
 
 
+def is_json(response: ResponseData) -> bool:
+    if response.is_binary:
+        return False
+    try:
+        json.loads(response.text)
+    except (ValueError, RecursionError):
+        return False
+    return True
+
+
 def format_body(response: ResponseData) -> str:
     """El JSON sale indentado; lo demás, tal cual llegó."""
     if response.is_binary:

@@ -9,6 +9,7 @@ from typing import Final
 
 import flet as ft
 
+from core.json_tokens import TokenKind
 from core.models import HttpMethod
 from ui.theme import Font, FontSize, Palette, Radius, Spacing
 
@@ -35,6 +36,15 @@ _METHOD_TINTS: Final = {
     HttpMethod.PATCH: Palette.PATCH_TINT,
     HttpMethod.DELETE: Palette.DELETE_TINT,
 }
+
+
+def _mono_text(color: ft.Colors) -> ft.TextStyle:
+    return ft.TextStyle(
+        size=FontSize.BODY,
+        font_family=Font.MONO,
+        font_family_fallback=list(Font.MONO_FALLBACK),
+        color=color,
+    )
 
 
 def _status_color(status_code: int) -> ft.Colors:
@@ -270,8 +280,15 @@ class KeyValueRowStyle:
     KEY_EXPAND: Final = 2
     VALUE_EXPAND: Final = 3
     BORDER: Final = _INPUT_BORDER
-    TEXT: Final = _MONO_TEXT
     DELETE_ICON: Final = ft.Icons.DELETE_OUTLINE
+
+    @staticmethod
+    def key_text(enabled: bool) -> ft.TextStyle:
+        return _mono_text(Palette.JSON_KEY if enabled else Palette.META)
+
+    @staticmethod
+    def value_text(enabled: bool) -> ft.TextStyle:
+        return _mono_text(Palette.JSON_VALUE if enabled else Palette.META)
 
 
 class ChoiceSelectorStyle:
@@ -345,21 +362,16 @@ class ResponseViewStyle:
 
 class ResponseStatusBarStyle:
     SPACING: Final = Spacing.LG
-    BADGE_PADDING: Final = ft.Padding.symmetric(
-        horizontal=Spacing.SM,
-        vertical=Spacing.XS,
-    )
-    BADGE_RADIUS: Final = Radius.SM
-    BADGE_TEXT: Final = ft.TextStyle(
-        size=FontSize.BODY,
-        weight=ft.FontWeight.BOLD,
-        color=Palette.ON_STATUS,
-    )
-    METRIC_TEXT: Final = ft.TextStyle(size=FontSize.BODY, color=Palette.MUTED)
+    REASON_TEXT: Final = ft.TextStyle(size=FontSize.MEDIUM, weight=ft.FontWeight.W_600)
+    METRIC_TEXT: Final = ft.TextStyle(size=FontSize.BODY, color=Palette.TEXT_SOFT)
 
     @staticmethod
-    def badge_color(status_code: int) -> ft.Colors:
-        return _status_color(status_code)
+    def code_text(status_code: int) -> ft.TextStyle:
+        return ft.TextStyle(
+            size=FontSize.HUGE,
+            weight=ft.FontWeight.BOLD,
+            color=_status_color(status_code),
+        )
 
 
 class ResponseTabsStyle:
@@ -369,6 +381,12 @@ class ResponseTabsStyle:
 class ResponseBodyStyle:
     SPACING: Final = Spacing.SM
     TEXT: Final = _MONO_TEXT
+    TOKENS: Final = {
+        TokenKind.KEY: ft.TextStyle(color=Palette.JSON_KEY),
+        TokenKind.STRING: ft.TextStyle(color=Palette.JSON_STRING),
+        TokenKind.VALUE: ft.TextStyle(color=Palette.JSON_VALUE),
+        TokenKind.PLAIN: ft.TextStyle(color=Palette.MUTED),
+    }
 
 
 class ResponseHeadersStyle:

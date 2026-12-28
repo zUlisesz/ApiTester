@@ -8,17 +8,20 @@ from ui.styles import ResponseStatusBarStyle
 
 @ft.component
 def ResponseStatusBar(response: ResponseData) -> ft.Control:
-    """Código de estado, tiempo, tamaño y copiar."""
+    """Código de estado, motivo, tiempo, tamaño y copiar."""
     metrics = ft.Row(
         controls=[
-            ft.Container(
-                content=ft.Text(
-                    f"{response.status_code} {response.reason}",
-                    style=ResponseStatusBarStyle.BADGE_TEXT,
-                ),
-                bgcolor=ResponseStatusBarStyle.badge_color(response.status_code),
-                padding=ResponseStatusBarStyle.BADGE_PADDING,
-                border_radius=ResponseStatusBarStyle.BADGE_RADIUS,
+            ft.Text(
+                str(response.status_code),
+                style=ResponseStatusBarStyle.code_text(response.status_code),
+            ),
+            # Algunos servidores mandan motivos largos
+            ft.Text(
+                response.reason,
+                style=ResponseStatusBarStyle.REASON_TEXT,
+                max_lines=1,
+                overflow=ft.TextOverflow.ELLIPSIS,
+                expand=True,
             ),
             ft.Text(
                 format_elapsed(response.elapsed_ms),
@@ -30,6 +33,7 @@ def ResponseStatusBar(response: ResponseData) -> ft.Control:
             ),
         ],
         spacing=ResponseStatusBarStyle.SPACING,
+        expand=True,
     )
 
     return ft.Row(

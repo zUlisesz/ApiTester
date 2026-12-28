@@ -40,9 +40,9 @@ def KeyValueRow(
             expand=KeyValueRowStyle.KEY_EXPAND,
             dense=True,
             border=KeyValueRowStyle.BORDER,
-            text_style=KeyValueRowStyle.TEXT,
+            text_style=KeyValueRowStyle.key_text(row.enabled),
         ),
-        look=[key_hint],
+        look=[key_hint, row.enabled],
     )
     value_field = use_text_field(
         value=row.value,
@@ -56,9 +56,9 @@ def KeyValueRow(
             expand=KeyValueRowStyle.VALUE_EXPAND,
             dense=True,
             border=KeyValueRowStyle.BORDER,
-            text_style=KeyValueRowStyle.TEXT,
+            text_style=KeyValueRowStyle.value_text(row.enabled),
         ),
-        look=[value_hint],
+        look=[value_hint, row.enabled],
     )
 
     return ft.Row(
