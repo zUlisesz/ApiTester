@@ -75,19 +75,6 @@ class Window:
     MIN_HEIGHT: Final = 600
 
 
-# Tema provisional: el aspecto anterior, hasta que cada modo tenga el suyo
-CLASSIC: Final = ft.Theme(
-    color_scheme_seed=ft.Colors.INDIGO,
-    color_scheme=ft.ColorScheme(
-        secondary=ft.Colors.ORANGE_800,
-        tertiary=ft.Colors.GREEN_700,
-        error=ft.Colors.RED_600,
-        on_primary_fixed=ft.Colors.BLUE_700,
-        secondary_fixed=ft.Colors.PURPLE_400,
-    ),
-)
-
-
 BRASA: Final = ft.ColorScheme(
     primary="#FF7A1A",
     on_primary="#0A0A0A",
@@ -116,7 +103,7 @@ BRASA: Final = ft.ColorScheme(
     surface_bright="#24201C",
     surface_dim="#0A0A0A",
     surface_tint="#0A0A0A",
-    outline="#3A3633",
+    outline="#66605A",
     outline_variant="#262422",
     inverse_surface="#F2EFEB",
     on_inverse_surface="#0A0A0A",
@@ -132,6 +119,50 @@ BRASA: Final = ft.ColorScheme(
     on_tertiary_fixed="#E04E2E",
 )
 
+ORQUIDEA: Final = ft.ColorScheme(
+    primary="#8B2BD9",
+    on_primary="#FFFFFF",
+    primary_container="#F0E0FC",
+    on_primary_container="#8B2BD9",
+    secondary="#8430C4",
+    on_secondary="#FFFFFF",
+    secondary_container="#F0E0FC",
+    on_secondary_container="#8430C4",
+    tertiary="#5A45D0",
+    on_tertiary="#FFFFFF",
+    tertiary_container="#E6E2FC",
+    on_tertiary_container="#5A45D0",
+    error="#C20E50",
+    on_error="#FFFFFF",
+    error_container="#FFDFE9",
+    on_error_container="#C20E50",
+    surface="#FFFFFF",
+    on_surface="#241433",
+    on_surface_variant="#65537A",
+    surface_container_lowest="#FCF8FE",
+    surface_container_low="#F3EAF9",
+    surface_container="#FBF7FD",
+    surface_container_high="#FFFFFF",
+    surface_container_highest="#E2D5ED",
+    surface_bright="#FFFFFF",
+    surface_dim="#F3EAF9",
+    surface_tint="#FFFFFF",
+    outline="#C9B5DB",
+    outline_variant="#E2D5ED",
+    inverse_surface="#241433",
+    on_inverse_surface="#FFFFFF",
+    inverse_primary="#FF9A4D",
+    on_primary_fixed="#43315A",
+    on_primary_fixed_variant="#6B5A80",
+    secondary_fixed="#A8268F",
+    secondary_fixed_dim="#FAE0F4",
+    on_secondary_fixed="#3F2A5C",
+    on_secondary_fixed_variant="#A8268F",
+    tertiary_fixed="#8577E0",
+    tertiary_fixed_dim="#A855D6",
+    on_tertiary_fixed="#E0447C",
+)
+
 
 def _build(scheme: ft.ColorScheme) -> ft.Theme:
     return ft.Theme(
@@ -143,7 +174,7 @@ def _build(scheme: ft.ColorScheme) -> ft.Theme:
 
 def apply(page: ft.Page) -> None:
     """Aplica el tema y el tamaño de la ventana."""
-    page.theme = CLASSIC
+    page.theme = _build(ORQUIDEA)
     page.dark_theme = _build(BRASA)
     page.padding = 0
     page.window.width = Window.WIDTH
