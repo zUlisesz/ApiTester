@@ -31,4 +31,5 @@ def ChoiceSelector[Choice: StrEnum](
                 style=ChoiceSelectorStyle.BUTTON,
             )
         ],
+        scroll=ft.ScrollMode.AUTO,
     )

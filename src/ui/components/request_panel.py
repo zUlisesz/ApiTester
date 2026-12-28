@@ -86,6 +86,7 @@ def RequestPanel(
                 controls=[
                     ft.TabBar(
                         tabs=[ft.Tab(label=label) for label, _ in tabs],
+                        label_padding=RequestPanelStyle.TAB_PADDING,
                     ),
                     ft.TabBarView(
                         controls=[
@@ -104,11 +105,7 @@ def RequestPanel(
         ),
         padding=RequestPanelStyle.PADDING,
         bgcolor=RequestPanelStyle.BGCOLOR,
-        border=ft.Border.all(
-            width=RequestPanelStyle.BORDER_WIDTH,
-            color=RequestPanelStyle.BORDER_COLOR,
-        ),
-        border_radius=RequestPanelStyle.BORDER_RADIUS,
+        border=RequestPanelStyle.BORDER,
         expand=RequestPanelStyle.EXPAND,
     )
 
