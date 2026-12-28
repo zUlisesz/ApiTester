@@ -48,8 +48,9 @@ sustituirá por su valor en el entorno elegido.
 
 ### Tema
 
-El botón inferior de la barra lateral alterna entre automático (el del sistema),
-claro y oscuro. La elección no se recuerda al cerrar.
+Hay dos temas: **Brasa** (oscuro, negro y naranja) y **Orquídea** (claro, morado
+y rosa). El botón inferior de la barra lateral alterna entre automático (el del
+sistema), claro y oscuro. La elección no se recuerda al cerrar.
 
 ## Tus datos
 
@@ -97,3 +98,7 @@ El código va en capas, y solo las dos primeras conocen Flet:
 la clase que lleva su nombre en `src/ui/styles.py` (`SendButton` usa
 `SendButtonStyle`). Los colores, espacios y tipografías comunes están en
 `src/ui/theme.py`. No hace falta tocar los componentes.
+
+Los colores de cada tema se cambian en `BRASA` (oscuro) y `ORQUIDEA` (claro), en
+`theme.py`. Cada uno es un `ColorScheme` de Flet, y `Palette` dice para qué se usa
+cada una de sus ranuras.

@@ -54,7 +54,6 @@ class Spacing:
 class Radius:
     XS: Final = 4
     SM: Final = 8
-    MD: Final = 12
 
 
 class FontSize:
