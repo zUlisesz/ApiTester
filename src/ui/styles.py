@@ -264,13 +264,19 @@ class SendButtonStyle:
 
 
 class RequestPanelStyle:
-    TAB_PADDING: Final = ft.Padding.symmetric(horizontal=Spacing.SM)
+    # Estrecho para que quepan las cinco pestañas con la ventana al mínimo
+    TAB_PADDING: Final = ft.Padding.symmetric(horizontal=Spacing.XS)
     EXPAND: Final = 3  # reparto del ancho frente a ResponsePanelStyle.EXPAND
     PADDING: Final = Spacing.MD
     CONTENT_PADDING: Final = ft.Padding.only(top=Spacing.SM)
     SPACING: Final = 0
     BGCOLOR: Final = Palette.BACKGROUND
     BORDER: Final = ft.Border.only(right=ft.BorderSide(width=1, color=Palette.BORDER))
+
+
+class RequestTabLabelStyle:
+    SPACING: Final = 0
+    DETAIL_TEXT: Final = ft.TextStyle(size=FontSize.TINY)
 
 
 class KeyValueEditorStyle:

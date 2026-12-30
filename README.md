@@ -52,6 +52,57 @@ Hay dos temas: **Brasa** (oscuro, negro y naranja) y **Orquídea** (claro, morad
 y rosa). El botón inferior de la barra lateral alterna entre automático (el del
 sistema), claro y oscuro. La elección no se recuerda al cerrar.
 
+## API de práctica
+
+Si no tienes una API a mano, el repositorio trae una de libros y autores (FastAPI
+y SQLite) en `demo_api/`. Desde la raíz del proyecto:
+
+```bash
+.venv/bin/pip install -r requirements-api.txt
+.venv/bin/python -m demo_api
+```
+
+Escucha en `http://127.0.0.1:8000` y se detiene con `Ctrl+C`. Con el puerto
+ocupado, usa `--port 8001`. La primera vez crea `demo_api/demo.db` con 8 autores
+y 30 libros; tus cambios se conservan hasta que arranques con `--reset`. La lista
+completa de endpoints está en <http://127.0.0.1:8000/docs>.
+
+### Primeros pasos en la app
+
+Crea un entorno con `base_url` = `http://127.0.0.1:8000` y `token` =
+`demo-token`, y prueba:
+
+| Método y URL | Qué completar |
+| --- | --- |
+| `GET {{base_url}}/books` | Params opcionales: `q`, `genre`, `author_id`, `available`, `limit`, `offset` |
+| `GET {{base_url}}/authors/2/books` | Nada |
+| `POST {{base_url}}/auth/login` | Body formulario: `username` y `password`. Devuelve el token |
+| `POST {{base_url}}/books` | Auth Bearer `{{token}}` y el body JSON de abajo |
+| `PUT {{base_url}}/books/1` | Auth Bearer y el libro completo |
+| `PATCH {{base_url}}/books/1` | Auth Bearer y solo lo que cambie, como `{"price": 9.5}` |
+| `DELETE {{base_url}}/books/1` | Auth Bearer |
+| `GET {{base_url}}/me` | Auth Basic |
+| `GET {{base_url}}/stats` | Auth API key, en header o en la URL |
+| `POST {{base_url}}/demo/echo` | Cualquier body: responde con lo que recibió |
+| `GET {{base_url}}/demo/slow?seconds=5` | En Opciones, un timeout de 2 s para ver el error |
+
+```json
+{
+  "title": "Mi libro",
+  "author_id": 1,
+  "genre": "cuento",
+  "year": 2026,
+  "pages": 120,
+  "price": 9.5
+}
+```
+
+Las credenciales son de mentira y solo sirven para esta API:
+
+- **Login y Basic:** usuario `demo`, contraseña `demo`.
+- **Bearer:** `demo-token`.
+- **API key:** `demo-key`, en el header `X-API-Key` o en el param `api_key`.
+
 ## Tus datos
 
 Todo se guarda en `~/.apitester/`, fuera del repositorio: `saved_requests.json`,
@@ -93,6 +144,8 @@ El código va en capas, y solo las dos primeras conocen Flet:
 | `src/services` | El recorrido completo de un envío |
 | `src/storage` | Archivos JSON |
 | `src/core` | Modelos, variables, petición HTTP y formato |
+
+La API de práctica (`demo_api/`) va aparte: ni la app la importa ni ella a la app.
 
 **Cambiar el diseño:** cada componente de `src/ui/components` lee su apariencia de
 la clase que lleva su nombre en `src/ui/styles.py` (`SendButton` usa

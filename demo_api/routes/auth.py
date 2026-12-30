@@ -27,7 +27,8 @@ def login(
 @router.get("/me")
 def me(
     username: Annotated[str, Depends(security.require_basic)],
-) -> User: return User(username=username)
+) -> User:
+    return User(username=username)
 
 
 @router.get(

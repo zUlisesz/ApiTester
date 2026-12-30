@@ -107,7 +107,8 @@ def prepare_database(
     Base.metadata.create_all(engine)
 
     with Session(engine) as session:
-        if session.scalar(select(Author.id).limit(1)) is not None: return
+        if session.scalar(select(Author.id).limit(1)) is not None:
+            return
         session.add_all(_build_authors())
         session.commit()
 
