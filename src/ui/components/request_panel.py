@@ -8,6 +8,7 @@ from ui.components.auth_editor import AUTH_TYPE_LABELS, AuthEditor
 from ui.components.body_editor import BODY_TYPE_LABELS, BodyEditor
 from ui.components.key_value_editor import KeyValueEditor
 from ui.components.options_editor import OptionsEditor
+from ui.components.request_tab_label import RequestTabLabel
 from ui.styles import RequestPanelStyle
 
 
@@ -28,9 +29,11 @@ def RequestPanel(
     def select_tab(event: ft.Event[ft.Tabs]) -> None:
         set_selected_tab(event.control.selected_index)
 
-    tabs: list[tuple[str, ft.Control]] = [
+    # (título, detalle, editor)
+    tabs: list[tuple[str, str, ft.Control]] = [
         (
-            _with_count("Params", count_active(spec.params)),
+            "Params",
+            _count_text(count_active(spec.params)),
             KeyValueEditor(
                 rows=spec.params,
                 key_hint="parámetro",
@@ -39,7 +42,8 @@ def RequestPanel(
             ),
         ),
         (
-            _with_count("Headers", count_active(spec.headers)),
+            "Headers",
+            _count_text(count_active(spec.headers)),
             KeyValueEditor(
                 rows=spec.headers,
                 key_hint="header",
@@ -48,18 +52,16 @@ def RequestPanel(
             ),
         ),
         (
-            "Auth"
-            if spec.auth.type is AuthType.NONE
-            else f"Auth · {AUTH_TYPE_LABELS[spec.auth.type]}",
+            "Auth",
+            "" if spec.auth.type is AuthType.NONE else AUTH_TYPE_LABELS[spec.auth.type],
             AuthEditor(
                 auth=spec.auth,
                 on_edit=on_auth_edit,
             ),
         ),
         (
-            "Body"
-            if spec.body.type is BodyType.NONE
-            else f"Body · {BODY_TYPE_LABELS[spec.body.type]}",
+            "Body",
+            "" if spec.body.type is BodyType.NONE else BODY_TYPE_LABELS[spec.body.type],
             BodyEditor(
                 body=spec.body,
                 on_edit=on_body_edit,
@@ -67,6 +69,7 @@ def RequestPanel(
         ),
         (
             "Opciones",
+            "",
             OptionsEditor(
                 timeout_seconds=spec.timeout_seconds,
                 verify_ssl=spec.verify_ssl,
@@ -85,7 +88,10 @@ def RequestPanel(
             content=ft.Column(
                 controls=[
                     ft.TabBar(
-                        tabs=[ft.Tab(label=label) for label, _ in tabs],
+                        tabs=[
+                            ft.Tab(label=RequestTabLabel(title, detail))
+                            for title, detail, _ in tabs
+                        ],
                         label_padding=RequestPanelStyle.TAB_PADDING,
                     ),
                     ft.TabBarView(
@@ -94,7 +100,7 @@ def RequestPanel(
                                 content=editor,
                                 padding=RequestPanelStyle.CONTENT_PADDING,
                             )
-                            for _, editor in tabs
+                            for _, _, editor in tabs
                         ],
                         expand=True,
                     ),
@@ -110,8 +116,5 @@ def RequestPanel(
     )
 
 
-def _with_count(
-    title: str,
-    count: int,
-) -> str:
-    return f"{title} ({count})" if count else title
+def _count_text(count: int) -> str:
+    return str(count) if count else ""
