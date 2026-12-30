@@ -1,0 +1,5 @@
+# La API de práctica (demo_api/); la app no las necesita
+fastapi==0.170.4
+python-multipart==0.0.37
+sqlalchemy==2.1.10
+uvicorn==0.58.0
